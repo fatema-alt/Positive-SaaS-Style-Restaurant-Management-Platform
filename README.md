@@ -48,8 +48,8 @@ writable/             Runtime cache, logs, sessions
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/your-username/positive-restaurant-management-system.git
-cd positive-restaurant-management-system
+git clone https://github.com/fatema-alt/Positive-SaaS-Style-Restaurant-Management-Platform
+cd Positive-SaaS-Style-Restaurant-Management-Platform
 ```
 
 2. Install PHP dependencies:
