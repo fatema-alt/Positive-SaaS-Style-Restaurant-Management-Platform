@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POSitive - Smart POS Solution</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<style>
+/* Reset & Base */
+html {
+  scroll-behavior: smooth;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Poppins', sans-serif; background:#f8f9f3; color:#333; line-height:1.6; }
+a { text-decoration:none; color:inherit; }
+img { max-width:100%; display:block; }
+.container { max-width:1200px; margin:0 auto; padding:0 20px; }
+
+/* Header */
+header { background:#fff; padding:10px 0; box-shadow:0 2px 6px rgba(0,0,0,0.05); position:sticky; top:0; z-index:100; }
+header .nav { display:flex; justify-content:space-between; align-items:center; }
+header .nav .nav-logo img { width:150px; transition: transform 0.3s; }
+header .nav .nav-logo img:hover { transform: scale(1.05); }
+header .nav ul { list-style:none; display:flex; gap:25px; }
+header .nav ul li { font-weight:500; }
+header .nav ul li a:hover { color:#8AA501; }
+header .nav .btn { background:#8AA501; color:#fff; padding:10px 20px; border-radius:25px; font-weight:600; transition:0.3s; }
+header .nav .btn:hover { background:#739001; }
+
+/* Hero Section */
+.hero { display:flex; flex-wrap:wrap; align-items:center; gap:40px; padding:80px 0; }
+.hero .text { flex:1; min-width:300px; }
+.hero .text h1 { font-size:48px; font-weight:700; margin-bottom:20px; line-height:1.2; }
+.hero .text h1 span { color:#8AA501; }
+.hero .text p { margin-bottom:30px; font-size:18px; color:#555; }
+.hero .text .hero-buttons { display:flex; gap:20px; flex-wrap:wrap; }
+.hero .text .hero-buttons a { padding:12px 25px; border-radius:25px; font-weight:600; transition:0.3s; display:inline-block; }
+.hero .text .hero-buttons a.primary { background:#8AA501; color:#fff; }
+.hero .text .hero-buttons a.primary:hover { background:#739001; }
+.hero .text .hero-buttons a.secondary { border:2px solid #8AA501; color:#8AA501; }
+.hero .text .hero-buttons a.secondary:hover { background:#eaf0d8; }
+.hero .image { flex:1; min-width:300px; }
+.hero .image img { border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.1); }
+
+/* Features Section */
+.features { 
+  background:#fff; 
+  padding:60px 20px; /* ensure enough padding */
+  border-radius:15px; 
+  margin-bottom:40px; 
+  box-shadow:0 5px 15px rgba(0,0,0,0.05); 
+  display:flex; 
+  flex-wrap:wrap; 
+  gap:20px; 
+  justify-content:space-between; 
+}
+
+/* Prevent cards from overflowing */
+.feature-card, .all-in-one .card { 
+  flex:1 1 calc(33% - 20px); /* 3 cards per row max, responsive */
+  min-width:250px;
+  background:#f8f9f3; 
+  padding:20px; 
+  border-radius:12px; 
+  text-align:center; 
+  box-shadow:0 4px 10px rgba(0,0,0,0.05); 
+  transition: transform 0.3s, box-shadow 0.3s; 
+  opacity:0; 
+  animation:fadeInUp 0.8s forwards; 
+}
+.feature-card:hover, .all-in-one .card:hover { 
+  transform:translateY(-8px); 
+  box-shadow:0 15px 25px rgba(0,0,0,0.15); 
+}
+.feature-card i{
+  font-size:36px; 
+  color:#8AA501; 
+  margin-bottom:5px;
+}
+
+/* All-in-one Section */
+.all-in-one { padding:60px 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+.all-in-one .card { background:#fff; padding:25px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; opacity:0; animation:fadeInUp 0.8s forwards; }
+.all-in-one .card:hover { transform:translateY(-8px); box-shadow:0 15px 25px rgba(0,0,0,0.15); }
+.all-in-one .card h4 { margin-bottom:10px; font-weight:600; }
+.all-in-one .card p { font-size:14px; color:#555; }
+.all-in-one-section .highlight { 
+  flex:0 0 260px; /* fixed width */
+  background:#e4f0c8; 
+  border-radius:15px; 
+  padding:20px; 
+  display:flex; 
+  flex-direction:column; 
+  align-items:center; 
+  text-align:center; 
+}
+.all-in-one-section .highlight img { width:120px; margin-bottom:15px; }
+
+/* CTA Section */
+.cta { background:#8AA501; color:#fff; padding:40px 20px; border-radius:15px; text-align:center; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:20px; }
+.cta h2 { font-size:24px; font-weight:700; }
+.cta a { background:#fff; color:#8AA501; padding:12px 25px; border-radius:25px; font-weight:600; transition:0.3s; }
+.cta a:hover { background:#eaf0d8; }
+
+/* Fade-in animation */
+@keyframes fadeInUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+/* Footer */
+footer { text-align:center; padding:20px 0; color:#888; font-size:14px; }
+
+/* Responsive */
+@media(max-width:900px) {
+  header .nav { flex-direction:column; align-items:center; gap:15px; }
+  .hero { flex-direction:column-reverse; text-align:center; }
+  .hero .text h1 { font-size:36px; }
+  .feature-card, .all-in-one .card { flex:1 1 100%; }
+  .all-in-one-section { flex-direction:column; }
+  .all-in-one-section .highlight { margin-top:20px; flex:1 1 100%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container nav">
+  <div class="nav-logo">
+    <img src="public/assets/images/poslogo.png" alt="POSitive Logo">
+  </div>
+ 
+  <a href="https://positive.exabytelab.digital/" class="btn">Try Demo</a>
+</div>
+</header>
+
+<section class="container hero">
+<div class="text">
+  <p>Smart Restaurant Management Solution</p>
+  <h1>Manage Your Restaurant Smarter with <span>POSitive</span></h1>
+  <p>A complete Restaurant POS & Inventory Management System to streamline sales, inventory, recipes, and reports — all in one place.</p>
+  <div class="hero-buttons">
+    <a href="https://positive.exabytelab.digital/" class="primary">Try Demo Now</a>
+    <a href="#features" class="secondary">View Features</a>
+  </div>
+</div>
+<div class="image">
+  <img src="public/assets/images/dashboard.png" alt="Dashboard Screenshot">
+</div>
+</section>
+
+<section id="features" class="container features">
+<div class="feature-card">
+  <i class="fa-solid fa-receipt"></i>
+  <h4>POS System</h4>
+  <p>Fast billing, multiple payment methods, discounts, tax & service charge.</p>
+</div>
+<div class="feature-card">
+  <i class="fa-solid fa-box"></i>
+  <h4>Inventory Tracking</h4>
+  <p>Real-time stock tracking, low stock alerts & stock movement history.</p>
+</div>
+<div class="feature-card">
+  <i class="fa-solid fa-book"></i>
+  <h4>Recipe Management</h4>
+  <p>Map recipes with ingredients & auto deduct stock on every order.</p>
+</div>
+<div class="feature-card">
+  <i class="fa-solid fa-arrow-up-right-dots"></i>
+  <h4>Reports & Analytics</h4>
+  <p>Detailed reports with charts to help you grow your business.</p>
+</div>
+<div class="feature-card">
+  <i class="fa-solid fa-circle-user"></i>
+  <h4>User Roles</h4>
+  <p>Role-based access for Admin, Manager & Cashier.</p>
+</div>
+<div class="feature-card">
+  <i class="fa-solid fa-gears"></i>
+  <h4>Settings</h4>
+  <p>Manage tax, currency, logo, receipt footer & more.</p>
+</div>
+</section>
+
+<section class="container all-in-one-section" style="margin-top:50px;">
+  <!-- Section Titles -->
+  <div style="text-align:center; margin-bottom:40px;">
+    <p style="color:#8AA501; font-weight:500; font-size:14px; margin-bottom:5px;">All-in-One Solution</p>
+    <h2 style="font-weight:700; font-size:28px;">Everything You Need to Run Your Restaurant</h2>
+  </div>
+
+  <!-- Cards + Highlight -->
+  <div style="display:flex; flex-wrap:wrap; gap:20px; justify-content:space-between;">
+    <!-- Left grid -->
+    <div style="flex:1; min-width:600px; display:grid; grid-template-columns:repeat(3, 1fr); gap:20px;">
+      <div class="card">
+        <h4>⚡ Fast & Easy POS</h4>
+        <p>Streamline your order taking, billing & payment process with a speedy POS system.</p>
+      </div>
+      <div class="card">
+        <h4>📦 Smart Inventory</h4>
+        <p>Track ingredients, manage stock levels & get low stock alerts instantly.</p>
+      </div>
+      <div class="card">
+        <h4>🍽️ Recipe Based Stock</h4>
+        <p>Connect menu items with recipes & auto deduct stock accurately.</p>
+      </div>
+      <div class="card">
+        <h4>📊 Powerful Reports</h4>
+        <p>Get insights on sales, items, categories, payments & performance.</p>
+      </div>
+      <div class="card">
+        <h4>👥 Staff Management</h4>
+        <p>Create users, assign roles & manage permissions securely.</p>
+      </div>
+      <div class="card">
+        <h4>⚙️ System Settings</h4>
+        <p>Customize your business settings to match your needs.</p>
+      </div>
+    </div>
+
+    <!-- Right highlight -->
+    <div style="flex:0 0 250px; background:#8AA501; border-radius:15px; padding:20px; display:flex; flex-direction:column; align-items:center; text-align:center;">
+      <img src="public/assets/images/coffeeshop.png" alt="Coffee Shop" style="width:150px; margin-bottom:15px;">
+      <h4>Perfect for Every Restaurant</h4>
+      <p style="font-size:14px;">Cafes & Coffee Shops, Restaurants, Fast Food Chains, Food Courts & More</p>
+    </div>
+  </div>
+
+  <!-- CTA Bar -->
+  <div style="margin-top:40px; background:#8AA501; border-radius:15px; padding:20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; color:#fff;">
+    <div style="display:flex; align-items:center; gap:15px; font-weight:500;">
+      <span style="font-size:24px;">🚀</span>
+      <span>Join hundreds of happy restaurants using POSitive to manage their business smoothly.</span>
+    </div>
+    <a href="https://positive.exabytelab.digital/" style="background:#fff; color:#8AA501; padding:12px 25px; border-radius:25px; font-weight:600; margin-top:10px;">Try Demo Now</a>
+  </div>
+</section>
+
+
+<footer>
+&copy; 2026 POSitive. All rights reserved.
+</footer>
+
+</body>
+</html>

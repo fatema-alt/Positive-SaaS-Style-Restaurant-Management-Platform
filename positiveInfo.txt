@@ -1,0 +1,18 @@
+admin login:
+admin@kofico.com
+pass:admin123
+
+owner@positivepos.com
+pass:123456
+
+manager login:
+nilimamomo123@gmail.com
+pass:123456
+
+cashier login:
+anika123@gmail.com
+pass:123456
+
+salesman@positivepos.com
+pass:123456
+
