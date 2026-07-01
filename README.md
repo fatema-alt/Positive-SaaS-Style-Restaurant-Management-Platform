@@ -1,69 +1,107 @@
-# CodeIgniter 4 Application Starter
+# Positive Restaurant Management System
 
-## What is CodeIgniter?
+A restaurant/café management web application built with CodeIgniter 4. It includes POS billing, inventory control, recipe-based stock deduction, online order management, customer APIs, coupon validation, SSLCommerz payment flow, reporting, and role-based admin access.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+## Features
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+- Admin login and role-based access control
+- POS checkout with cart, payment method, tax/discount calculation
+- Menu category and menu item management
+- Ingredient inventory management
+- Recipe-based automatic stock deduction during sales
+- Stock movement tracking for purchases, sales, and adjustments
+- Online customer order API
+- Order status workflow with notifications and status logs
+- Coupon validation and discount management
+- SSLCommerz payment initiation and callback handling
+- Sales reports, payment summary, low-stock reports, and dashboard insights
+- User, vendor, profile, and system settings management
+- AI agent module for business insights
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+## Tech Stack
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+- PHP 8.2+
+- CodeIgniter 4
+- MySQL / MariaDB
+- HTML, CSS, JavaScript
+- REST API
+- SSLCommerz Payment Gateway
+- XAMPP / Apache
 
-## Installation & updates
+## Project Structure
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+```text
+app/
+  Controllers/        Application controllers
+  Controllers/Api/    REST API controllers
+  Models/             CodeIgniter models
+  Views/              Admin dashboard and POS views
+  Config/             Routes, filters, database, app settings
+public/
+  assets/             CSS, JavaScript, images
+  uploads/            Uploaded category/menu images
+writable/             Runtime cache, logs, sessions
+```
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+## Installation
 
-## Setup
+1. Clone the repository:
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+```bash
+git clone https://github.com/your-username/positive-restaurant-management-system.git
+cd positive-restaurant-management-system
+```
 
-## Important Change with index.php
+2. Install PHP dependencies:
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+```bash
+composer install
+```
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+3. Create environment file:
 
-**Please** read the user guide for a better explanation of how CI4 works!
+```bash
+cp env .env
+```
 
-## Repository Management
+4. Update `.env` file:
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+```env
+CI_ENVIRONMENT = development
+app.baseURL = 'http://localhost:8080/'
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+database.default.hostname = localhost
+database.default.database = kofi_co
+database.default.username = root
+database.default.password = 
+database.default.DBDriver = MySQLi
+database.default.port = 3306
+```
 
-## Server Requirements
+5. Create a MySQL database named `kofi_co`.
 
-PHP version 8.2 or higher is required, with the following extensions installed:
+6. Import the database SQL file through phpMyAdmin or MySQL CLI. If you do not have a full database dump, export it from your local phpMyAdmin and save it as `database/kofi_co.sql`.
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+7. Run the included additional SQL files if needed:
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
+```bash
+coupons_migration.sql
+order_management_migration.sql
+```
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+8. Start the project:
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+```bash
+php spark serve
+```
+
+9. Open in browser:
+
+```text
+http://localhost:8080
+```
+
+
+## Author
+
+Fatema Yesmin
