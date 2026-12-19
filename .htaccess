@@ -1,0 +1,16 @@
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Forward /assets/* and /uploads/* to public/
+    RewriteRule ^assets/(.*)$ public/assets/$1 [L]
+    RewriteRule ^uploads/(.*)$ public/uploads/$1 [L]
+
+    # Do not rewrite existing files or directories (e.g. index.html, landing.html)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Route everything else (e.g. /login, /admin/*, /api/*) to CodeIgniter's public/index.php
+    RewriteRule ^(.*)$ public/index.php/$1 [L,QSA]
+</IfModule>
