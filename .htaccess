@@ -1,7 +1,10 @@
-DirectoryIndex index.html index.php
+DirectoryIndex public/index.php
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # Route root URL directly to CodeIgniter's public/index.php (Login page)
+    RewriteRule ^$ public/index.php [L]
 
     # Forward /assets/* and /uploads/* to public/
     RewriteRule ^assets/(.*)$ public/assets/$1 [L]
